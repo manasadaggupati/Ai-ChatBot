@@ -1,0 +1,8 @@
+
+pandas
+sentence-transformers
+faiss-cpu
+groq
+streamlit
+python-dotenv
+pytest
