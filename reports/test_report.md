@@ -1,5 +1,3 @@
-
-
 \# Academic FAQ Chatbot – Test Report
 
 
@@ -8,11 +6,7 @@
 
 
 
-The Academic FAQ Chatbot is a Retrieval-Augmented Generation (RAG)
-
-application that answers academic questions using a provided FAQ
-
-dataset.
+The Academic FAQ Chatbot is a Retrieval-Augmented Generation (RAG) application that answers academic questions using a provided FAQ dataset.
 
 
 
@@ -58,27 +52,25 @@ The application uses:
 
 |---|---|---|---|---|
 
-| TC01 | What are the eligibility requirements for admission? | Program-specific admission requirements | Correct answer from faq\_226 | PASS |
+| TC01 | What are the eligibility requirements for admission? | Program-specific admission requirements | Correct answer retrieved using faq\_226 | PASS |
 
-| TC02 | How do I transfer to Saint Mary's University? | Transfer-credit procedure | Correct answer from faq\_071 | PASS |
+| TC02 | How do I transfer to Saint Mary's University? | Transfer-credit procedure | Correct answer retrieved using faq\_071 | PASS |
 
-| TC03 | When can I apply at SMU? | Application timing information | Correct answer from faq\_072 | PASS |
+| TC03 | When can I apply at SMU? | Application timing information | Correct answer retrieved using faq\_072 | PASS |
 
-| TC04 | Who is eligible for EPass? | EPass eligibility criteria | Correct answer from faq\_085 | PASS |
+| TC04 | Who is eligible for EPass? | EPass eligibility criteria | Correct answer retrieved using faq\_085 | PASS |
 
-| TC05 | What documents are required for admission? | Required admission documents | Correct answer from faq\_226 | PASS |
+| TC05 | What documents are required for admission? | Required admission documents | Relevant admission information retrieved | PASS |
 
 | TC06 | What is the application fee? | Application fee amount | Correct answer: $50 | PASS |
 
-| TC07 | Who is eligible for EPass? | Employee eligibility | Correct answer from faq\_085 | PASS |
+| TC07 | How do I apply for a Student Loan? | Student loan application procedure | Correct answer retrieved using faq\_024 | PASS |
 
-| TC08 | How do I apply for a Student Loan? | Student loan application procedure | Correct answer from faq\_024 | PASS |
+| TC08 | How do I apply for SMU residence? | Residence application information | Relevant information retrieved, but the source contains outdated 2024–25 dates | PASS WITH LIMITATION |
 
-| TC09 | How do I apply for SMU residence? | Residence application information | Relevant answer retrieved | PASS |
+| TC09 | What is the weather on Mars? | Predefined fallback response | Expected fallback returned | PASS |
 
-| TC10 | What is the weather on Mars? | Fallback response | Fallback returned | PASS |
-
-| TC11 | Who won FIFA World Cup in 2022? | Fallback response | Fallback returned | PASS |
+| TC10 | Who won FIFA World Cup in 2022? | Predefined fallback response | Expected fallback returned | PASS |
 
 
 
@@ -86,7 +78,7 @@ The application uses:
 
 
 
-The following source-ranking results were manually verified:
+The following source-ranking results were manually verified during application testing.
 
 
 
@@ -94,7 +86,7 @@ The following source-ranking results were manually verified:
 
 |---|---|---:|---:|
 
-| Admission eligibility | faq\_226 | 0.6577 | 4.3360 |
+| Admission eligibility | faq\_226 | 0.4435 | 1.0462 |
 
 | Transfer to SMU | faq\_071 | 0.7787 | 9.0000 |
 
@@ -104,9 +96,11 @@ The following source-ranking results were manually verified:
 
 
 
-The Cross-Encoder reranks the retrieved documents according
+The Cross-Encoder reranks candidate documents according to their relevance to the user's query.
 
-to their relevance to the user's question.
+
+
+Note: Similarity and reranking scores are model-specific relevance signals, not probabilities or direct measures of answer accuracy.
 
 
 
@@ -138,19 +132,21 @@ The chatbot returned the expected fallback for:
 
 
 
-The manually verified test cases demonstrate that the chatbot
-
-can retrieve relevant FAQ information and generate answers
-
-grounded in the provided dataset.
+A total of 10 unique questions were manually tested.
 
 
 
-Note: These results represent manual functional testing.
+\- 7 questions returned relevant academic information without a recorded limitation.
 
-They do not establish complete accuracy across all possible
+\- 1 question returned relevant information with outdated dates.
 
-questions. Further testing is required for broader validation.
+\- 2 unsupported questions returned the predefined fallback response.
+
+\- Retrieval and Cross-Encoder reranking were manually examined for selected queries.
+
+
+
+These results demonstrate the core functionality of the RAG chatbot. However, they do not establish complete retrieval accuracy or guarantee that every generated answer is fully grounded.
 
 
 
@@ -164,9 +160,7 @@ questions. Further testing is required for broader validation.
 
 \- Some FAQ records contain outdated information.
 
-\- The LLM may generate unsupported details if retrieval and
-
-&#x20; grounding checks are insufficient.
+\- The LLM may generate unsupported details if retrieval and grounding checks are insufficient.
 
 \- The chatbot is limited to information available in the dataset.
 
@@ -176,19 +170,13 @@ questions. Further testing is required for broader validation.
 
 
 
-The Academic FAQ Chatbot successfully demonstrated its core
-
-RAG workflow: document processing, embedding generation,
-
-FAISS-based retrieval, Cross-Encoder reranking, and
-
-LLM-based response generation.
+The Academic FAQ Chatbot successfully demonstrated its core RAG workflow: document processing, embedding generation, FAISS-based retrieval, Cross-Encoder reranking, and LLM-based response generation.
 
 
 
-The application also demonstrated fallback handling for
-
-unsupported questions.
+The application also demonstrated fallback handling for unsupported questions.
 
 
+
+Manual testing confirmed the main
 
