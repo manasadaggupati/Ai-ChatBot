@@ -176,7 +176,7 @@ Ai-Chat-Bot/
 
 ├── requirements.txt
 
-├── .env
+├── .env.example
 
 └── .gitignore
 
@@ -206,7 +206,7 @@ Ai-Chat-Bot/
 
 ```bash
 
-git clone <your-github-repository-url>
+git clone https://github.com/manasadaggupati/Ai-ChatBot.git
 
 cd Ai-Chat-Bot
 
